@@ -44,7 +44,7 @@ The software was developed by Alireza Balaei and is based on the PyDESeq2 framew
 
 
 
-\*\*Software Repository:\*\*  
+\*\*Software Repository:\*\*
 
 https://github.com/alirezabk1382927-sys/DEG-Pipeline-Visualizer
 
@@ -146,5 +146,64 @@ Balaei A. (2026). DEG Pipeline \& Visualizer (v3.4.0) \[Computer software].
 
 
 
-https://github.com/alirezabk1382927-sys/DEG-Pipeline-Visualizerس
+https://github.com/alirezabk1382927-sys/DEG-Pipeline-Visualizer
+
+
+## 3. Identification of Overlapping Genes Using Venny
+
+
+
+Following differential gene expression analysis, the identified upregulated genes were compared with genes associated with KEGG signaling pathways to identify potential overlapping genes.
+
+
+
+\### Analysis Method
+
+
+
+The Venny online tool was used to perform a Venn diagram-based comparison and identify shared genes between the two gene sets:
+
+
+
+\- \*\*Set 1:\*\* Upregulated genes identified through differential gene expression analysis.
+
+\- \*\*Set 2:\*\* Genes associated with selected KEGG signaling pathways.
+
+
+
+\### Results
+
+
+
+The initial comparison using Venny did not identify any overlapping genes between the upregulated gene set and the selected KEGG signaling pathway genes.
+
+
+
+\### Interpretation
+
+
+
+The absence of overlapping genes in the initial analysis indicates that no shared gene identifiers were detected between the two input datasets.
+
+
+
+However, this result does not necessarily indicate the absence of biological associations. Further investigation may be required to verify:
+
+
+
+\- Gene identifier compatibility between the datasets.
+
+\- Consistency of gene nomenclature and identifier formats.
+
+\- The selection of KEGG signaling pathways.
+
+\- The completeness and accuracy of the input gene lists.
+
+
+
+\### Next Step
+
+
+
+Further validation of gene identifiers and pathway selection will be performed to investigate the absence of overlapping genes and ensure the reliability of downstream pathway analysis.s
 
