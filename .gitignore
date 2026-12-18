@@ -1,0 +1,19 @@
+# Raw GDC downloaded archives
+data/raw/*.tar.gz
+data/raw/*.zip
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Temporary files
+*.tmp
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
