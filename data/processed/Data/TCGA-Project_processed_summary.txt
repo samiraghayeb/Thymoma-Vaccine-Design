@@ -1,0 +1,32 @@
+Analysis summary - TCGA-Project_processed
+Generated: 2026-12-18T14:26:58
+Thresholds: |log2FC| >= 1.0, padj < 0.05
+
+Total genes analysed : 31447
+Upregulated          : 54
+Downregulated        : 185
+Not significant      : 31208
+
+Top 10 upregulated (by significance):
+  RPS4Y1          log2FC=12.714  sig=2.484e-05
+  GALNT9          log2FC=6.161  sig=5.353e-04
+  KDM5D           log2FC=12.506  sig=9.111e-04
+  AC018865.2      log2FC=9.335  sig=1.007e-03
+  LINC00665       log2FC=1.921  sig=1.264e-03
+  AC148477.2      log2FC=9.041  sig=1.686e-03
+  WDR72           log2FC=8.635  sig=1.748e-03
+  FAR2P1          log2FC=8.700  sig=1.859e-03
+  DDX3Y           log2FC=11.980  sig=2.776e-03
+  BBOX1-AS1       log2FC=5.024  sig=3.010e-03
+
+Top 10 downregulated (by significance):
+  GPAM            log2FC=-4.710  sig=3.489e-37
+  KCNIP2          log2FC=-5.833  sig=2.638e-18
+  PRKAR2B         log2FC=-5.095  sig=5.737e-17
+  ITGA7           log2FC=-4.278  sig=2.104e-13
+  PLIN1           log2FC=-9.827  sig=7.009e-13
+  ACACB           log2FC=-4.174  sig=2.133e-11
+  LIPE            log2FC=-5.033  sig=2.900e-11
+  AOC3            log2FC=-5.712  sig=9.848e-11
+  AL356218.2      log2FC=-6.970  sig=4.918e-10
+  AQP7            log2FC=-6.404  sig=1.004e-09

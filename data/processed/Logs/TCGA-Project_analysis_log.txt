@@ -1,0 +1,23 @@
+Reading sample sheet: C:\Users\kali\Desktop\0\data\raw\gdc_sample_sheet.2026-12-18.tsv
+Sample sheet rows: 122
+Reading 122 count files...
+  25/122 files read
+  50/122 files read
+  75/122 files read
+  100/122 files read
+  122/122 files read
+Total unique gene IDs: 60660
+Building count matrix...
+Sample groups: Tumor=120, Normal=2, Other=0
+Final matrix: 122 samples x 60660 genes
+Genes before filter: 60660 | after: 31447
+Running PyDESeq2 (capped at 1 CPU core(s))...
+------------------------------------------------------------
+SUMMARY
+  Total genes tested : 31447
+  DEGs (|log2FC|>=1.0, padj<0.05): 239
+     Upregulated    : 54
+     Downregulated  : 185
+------------------------------------------------------------
+
+All result files saved to: C:\Users\kali\Desktop\0\data\processed\Data

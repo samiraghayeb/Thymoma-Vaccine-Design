@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روودمپ طراحی واکسن پپتیدی | سرطان کولورکتال</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --surface: #0f1729;
+    --surface2: #151f38;
+    --border: #1e2f55;
+    --accent1: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-bright: #f8fafc;
+    --glow1: rgba(0, 212, 255, 0.15);
+    --glow2: rgba(124, 58, 237, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(0,212,255,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 70%, rgba(124,58,237,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(16,185,129,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .dna-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 100px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.78rem;
+    color: var(--accent1);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.8rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .badge span { width: 6px; height: 6px; background: var(--accent1); border-radius: 50%; animation: pulse 2s infinite; }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #fff 0%, var(--accent1) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeDown 0.9s ease 0.1s both;
+  }
+
+  .hero h2 {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 400;
+    color: var(--text-dim);
+    margin-bottom: 2.5rem;
+    animation: fadeDown 1s ease 0.2s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeDown 1.1s ease 0.3s both;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1rem 1.8rem;
+    text-align: center;
+  }
+
+  .stat-card .num { font-size: 1.8rem; font-weight: 900; color: var(--accent1); }
+  .stat-card .lbl { font-size: 0.78rem; color: var(--text-dim); }
+
+  /* ─── NAV ─── */
+  .toc {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,15,30,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem 2rem;
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .toc::-webkit-scrollbar { display: none; }
+
+  .toc a {
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+
+  .toc a:hover, .toc a.active {
+    color: var(--accent1);
+    border-color: rgba(0,212,255,0.3);
+    background: rgba(0,212,255,0.08);
+  }
+
+  /* ─── MAIN CONTAINER ─── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; }
+
+  /* ─── SUMMARY SECTION ─── */
+  .summary-section {
+    background: linear-gradient(135deg, rgba(0,212,255,0.05) 0%, rgba(124,58,237,0.05) 100%);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    margin-bottom: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .summary-section::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+    border-radius: 24px 24px 0 0;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent1);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 800;
+    color: var(--text-bright);
+    margin-bottom: 1.5rem;
+  }
+
+  .summary-text {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 2;
+  }
+
+  .summary-text strong { color: var(--accent1); font-weight: 600; }
+
+  .highlight-box {
+    margin-top: 1.5rem;
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    color: var(--text);
+    font-size: 0.9rem;
+  }
+
+  .highlight-box .title { color: var(--accent3); font-weight: 700; margin-bottom: 0.5rem; }
+
+  /* ─── ROADMAP ─── */
+  .roadmap-title {
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    font-weight: 900;
+    color: var(--text-bright);
+    margin-bottom: 0.5rem;
+  }
+
+  .roadmap-sub { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 3rem; }
+
+  .phase {
+    position: relative;
+    margin-bottom: 3rem;
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+  }
+
+  .phase-num {
+    min-width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .phase-title { font-size: 1.25rem; font-weight: 800; color: var(--text-bright); }
+  .phase-tag { font-size: 0.72rem; color: var(--text-dim); margin-top: 0.1rem; letter-spacing: 0.05em; }
+
+  .phase-body { padding-right: 4.5rem; }
+
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .step:hover { border-color: rgba(0,212,255,0.3); transform: translateX(-4px); }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.4rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .step-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .step-name { font-size: 0.95rem; font-weight: 700; color: var(--text-bright); flex: 1; }
+  .step-toggle { color: var(--text-dim); font-size: 0.7rem; transition: transform 0.3s; }
+  .step.open .step-toggle { transform: rotate(180deg); }
+
+  .step-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding: 0 1.4rem;
+  }
+
+  .step.open .step-body { max-height: 2000px; padding-bottom: 1.4rem; }
+
+  .step-desc { font-size: 0.88rem; color: var(--text-dim); line-height: 1.9; margin-bottom: 1rem; }
+  .step-desc strong { color: var(--text); font-weight: 600; }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+  }
+
+  .tool-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .tool-name { font-size: 0.82rem; font-weight: 700; color: var(--accent1); }
+  .tool-type { font-size: 0.7rem; color: var(--accent4); font-weight: 600; }
+  .tool-url {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    word-break: break-all;
+    direction: ltr;
+    text-align: left;
+  }
+  .tool-note { font-size: 0.75rem; color: var(--text-dim); line-height: 1.6; }
+
+  .note-box {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.83rem;
+    color: var(--text);
+    line-height: 1.8;
+    margin-top: 1rem;
+  }
+  .note-box .note-title { color: var(--accent4); font-weight: 700; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.4rem; }
+
+  .warn-box {
+    background: rgba(239,68,68,0.08);
+    border: 1px solid rgba(239,68,68,0.25);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.83rem;
+    color: var(--text);
+    line-height: 1.8;
+    margin-top: 1rem;
+  }
+  .warn-box .warn-title { color: var(--accent5); font-weight: 700; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.4rem; }
+
+  .ok-box {
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.25);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.83rem;
+    color: var(--text);
+    line-height: 1.8;
+    margin-top: 1rem;
+  }
+  .ok-box .ok-title { color: var(--accent3); font-weight: 700; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.4rem; }
+
+  .params-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+  }
+  .params-table th {
+    background: var(--surface2);
+    color: var(--accent1);
+    font-weight: 700;
+    padding: 0.6rem 0.9rem;
+    text-align: right;
+    border: 1px solid var(--border);
+  }
+  .params-table td {
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: top;
+    line-height: 1.7;
+  }
+  .params-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ─── PHASE COLORS ─── */
+  .p1 .phase-num { background: rgba(0,212,255,0.12); color: var(--accent1); border: 2px solid rgba(0,212,255,0.3); }
+  .p2 .phase-num { background: rgba(124,58,237,0.12); color: var(--accent2); border: 2px solid rgba(124,58,237,0.3); }
+  .p3 .phase-num { background: rgba(16,185,129,0.12); color: var(--accent3); border: 2px solid rgba(16,185,129,0.3); }
+  .p4 .phase-num { background: rgba(245,158,11,0.12); color: var(--accent4); border: 2px solid rgba(245,158,11,0.3); }
+  .p5 .phase-num { background: rgba(239,68,68,0.12); color: var(--accent5); border: 2px solid rgba(239,68,68,0.3); }
+  .p6 .phase-num { background: rgba(168,85,247,0.12); color: #a855f7; border: 2px solid rgba(168,85,247,0.3); }
+  .p7 .phase-num { background: rgba(20,184,166,0.12); color: #14b8a6; border: 2px solid rgba(20,184,166,0.3); }
+  .p8 .phase-num { background: rgba(251,146,60,0.12); color: #fb923c; border: 2px solid rgba(251,146,60,0.3); }
+
+  .si1 { background: rgba(0,212,255,0.1); color: var(--accent1); }
+  .si2 { background: rgba(124,58,237,0.1); color: var(--accent2); }
+  .si3 { background: rgba(16,185,129,0.1); color: var(--accent3); }
+  .si4 { background: rgba(245,158,11,0.1); color: var(--accent4); }
+  .si5 { background: rgba(239,68,68,0.1); color: var(--accent5); }
+  .si6 { background: rgba(168,85,247,0.1); color: #a855f7; }
+  .si7 { background: rgba(20,184,166,0.1); color: #14b8a6; }
+
+  /* connector line */
+  .phase::after {
+    content: '';
+    position: absolute;
+    right: 26px;
+    top: 56px;
+    bottom: -3rem;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--border), transparent);
+  }
+  .phase:last-child::after { display: none; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  @media (max-width: 600px) {
+    .phase-body { padding-right: 0; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="dna-grid"></div>
+  <div class="badge"><span></span>بر اساس مقاله Mohammadi et al., 2024 – International Immunopharmacology</div>
+  <h1>روودمپ طراحی واکسن پپتیدی<br>علیه سرطان کولورکتال</h1>
+  <h2> راهنمای گام‌به‌گام ایمونوانفورماتیک با تمامی سرورها، کدها و پارامترها<br><p style= "font-weight:900;">علیرضا بالائی کهنموئی</p></h2>
+  <div class="hero-stats">
+    <div class="stat-card"><div class="num">۸</div><div class="lbl">فاز اصلی</div></div>
+    <div class="stat-card"><div class="num">+۳۰</div><div class="lbl">سرور و ابزار</div></div>
+    <div class="stat-card"><div class="num">۹</div><div class="lbl">اپیتوپ نهایی</div></div>
+    <div class="stat-card"><div class="num">۱۰۰ns</div><div class="lbl">MD Simulation</div></div>
+  </div>
+</section>
+
+<!-- ═══ NAV ═══ -->
+<nav class="toc" id="toc">
+  <a href="#summary">خلاصه مقاله</a>
+  <a href="#p1">فاز ۱: آنالیز TCGA</a>
+  <a href="#p2">فاز ۲: انتخاب ژن هدف</a>
+  <a href="#p3">فاز ۳: پیش‌بینی اپیتوپ</a>
+  <a href="#p4">فاز ۴: غربالگری</a>
+  <a href="#p5">فاز ۵: ساخت واکسن</a>
+  <a href="#p6">فاز ۶: اعتبارسنجی ساختار</a>
+  <a href="#p7">فاز ۷: داکینگ و MD</a>
+  <a href="#p8">فاز ۸: شبیه‌سازی ایمنی</a>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<div class="container">
+
+  <!-- SUMMARY -->
+  <section id="summary" class="summary-section">
+    <div class="section-label">📄 خلاصه جامع مقاله اصلی</div>
+    <div class="section-title">چه کاری در مقاله Mohammadi 2024 انجام شد؟</div>
+    <div class="summary-text">
+      این مقاله یک <strong>واکسن چند اپیتوپی پپتیدی (Multi-epitope Peptide Vaccine)</strong> علیه <strong>گلیوبلاستوما (GBM)</strong> طراحی کرده که یکی از کشنده‌ترین تومورهای مغزی است (نرخ بقای ۵ ساله فقط ۴.۳٪).
+      <br><br>
+      محققان از رویکرد <strong>ایمونوانفورماتیک (Immunoinformatics)</strong> استفاده کردند؛ یعنی به جای آزمایشگاه، تمام مراحل طراحی واکسن را به‌صورت کامپیوتری انجام دادند. این کار هزینه و زمان را به‌شدت کاهش می‌دهد.
+      <br><br>
+      <strong>گام ۱:</strong> داده‌های RNA-seq بیماران GBM از پایگاه TCGA دانلود شد (۱۶۲ نمونه: ۵ نرمال + ۱۵۷ توموری). ژن‌های بیان‌شده بیشتر در تومور (DEGs) شناسایی شدند.
+      <br><br>
+      <strong>گام ۲:</strong> ژن‌های DEG با مسیر PI3K-Akt (که در رشد تومور نقش اساسی دارد) تطبیق داده شدند. ۷۲ ژن مشترک به‌دست آمد. شبکه PPI ساخته شد و با روش MCC در Cytohubba، ۱۰ ژن هاب برتر مشخص شدند.
+      <br><br>
+      <strong>گام ۳:</strong> آنالیز بقای بیماران نشان داد تنها <strong>ITGA5</strong> (اینتگرین آلفا-۵) با بقای بیمار رابطه معنادار دارد (P=0.048). پس ITGA5 به عنوان ژن هدف انتخاب شد.
+      <br><br>
+      <strong>گام ۴:</strong> توالی پروتئین ITGA5 از UniProt دریافت شد. با ابزارهای مختلف، اپیتوپ‌های B-cell، CTL (CD8+)، و HTL (CD4+) پیش‌بینی و غربالگری شدند (از نظر آنتی‌ژنیسیتی، آلرژی‌زایی، سمیت).
+      <br><br>
+      <strong>گام ۵:</strong> ۹ اپیتوپ نهایی (۳ B-cell + ۳ CTL + ۳ HTL) با لینکرهای مناسب (KK، AAY، PMGLP، GPGPG، EAAAK) به‌هم متصل و با ادجوانت GM-CSF ترکیب شدند.
+      <br><br>
+      <strong>گام ۶:</strong> ساختار ثانویه و سه‌بعدی واکسن پیش‌بینی، پالایش، و اعتبارسنجی شد. شبیه‌سازی دینامیک مولکولی ۱۰۰ns انجام شد.
+      <br><br>
+      <strong>گام ۷:</strong> داکینگ مولکولی واکسن با گیرنده‌های TLR-1، TLR-2، TLR-4 و TLR-9 با ClusPro انجام شد. بهترین خوشه برای هر TLR انتخاب شد.
+      <br><br>
+      <strong>گام ۸:</strong> شبیه‌سازی پاسخ ایمنی با C-ImmSim انجام شد. واکسن توانست پاسخ B-cell، T-cell، IgM، IgG، IFN-γ و سیتوکین‌های مناسب ایجاد کند.
+      <br><br>
+      <strong>گام ۹:</strong> کدون‌اپتیمایزیشن برای بیان در E. coli انجام و سکوانس به وکتور pET-28(+) کلون شد (CAI=0.95، GC=55.07٪).
+    </div>
+    <div class="highlight-box">
+      <div class="title">🎯 نتیجه واکسن طراحی‌شده در مقاله</div>
+      ۳۴۱ آمینواسید | وزن ۳۷.۲۲۱ کیلودالتون | آنتی‌ژنیسیتی: ۰.۵۲۴۰ | پوشش جمعیتی جهانی: ۹۷.۰۸٪ | نیمه‌عمر ۱۰۰ ساعت در شرایط ممالی | غیرسمی و غیرآلرژن | RMSD پایدار در MD
+    </div>
+  </section>
+
+  <!-- ROADMAP HEADER -->
+  <div style="margin-bottom: 2rem;">
+    <div class="section-label">🗺️ روودمپ اختصاصی</div>
+    <div class="roadmap-title" id="roadmap-top">روودمپ طراحی واکسن پپتیدی علیه سرطان کولورکتال</div>
+    <div class="roadmap-sub">تمام مراحل، ابزارها، پارامترها و نکات مخصوص CRC – بر اساس روش‌شناسی مقاله اصلی</div>
+  </div>
+
+  <!-- ═══ PHASE 1 ═══ -->
+  <div class="phase p1" id="p1">
+    <div class="phase-header">
+      <div class="phase-num">۱</div>
+      <div>
+        <div class="phase-title">آنالیز داده RNA-seq از TCGA</div>
+        <div class="phase-tag">شناسایی ژن‌های دیفرانسیل بیان (DEGs) در سرطان کولورکتال</div>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step open" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si1">📥</div>
+          <div class="step-name">۱.۱ – دانلود داده RNA-seq از TCGA برای سرطان کولورکتال (CRC)</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            در مقاله اصلی، داده GBM از TCGA استفاده شد. برای CRC باید داده <strong>TCGA-COAD</strong> (Colon Adenocarcinoma) و <strong>TCGA-READ</strong> (Rectal Adenocarcinoma) را دانلود کنید. می‌توانید هر دو را با هم یا فقط COAD را استفاده کنید. معمولاً ترکیب آن‌ها به عنوان <strong>TCGA-COADREAD</strong> در مقالات بیشتر دیده می‌شود.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">TCGAbiolinks (R Package)</div>
+              <div class="tool-type">🔬 پکیج R – دانلود داده</div>
+              <div class="tool-url">https://bioconductor.org/packages/TCGAbiolinks</div>
+              <div class="tool-note">همان پکیجی که در مقاله استفاده شده. برای دانلود خودکار RNA-seq count data.</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">TCGA Data Portal</div>
+              <div class="tool-type">🌐 وب‌سایت – دانلود مستقیم</div>
+              <div class="tool-url">https://cancergenome.nih.gov</div>
+              <div class="tool-note">دانلود مستقیم فایل‌های raw count از GDC Data Portal.</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">GDC Data Portal</div>
+              <div class="tool-type">🌐 وب‌سایت</div>
+              <div class="tool-url">https://portal.gdc.cancer.gov</div>
+              <div class="tool-note">جستجوی TCGA-COAD و TCGA-READ. فیلتر: Primary Tumor + Solid Tissue Normal.</div>
+            </div>
+          </div>
+          <div class="note-box">
+            <div class="note-title">💡 کد R برای دانلود داده</div>
+            <pre style="direction:ltr;text-align:left;font-size:0.78rem;color:#94a3b8;overflow-x:auto;line-height:1.8">
+library(TCGAbiolinks)
+query &lt;- GDCquery(
+  project = c("TCGA-COAD", "TCGA-READ"),
+  data.category = "Transcriptome Profiling",
+  data.type = "Gene Expression Quantification",
+  workflow.type = "STAR - Counts",
+  sample.type = c("Primary Tumor", "Solid Tissue Normal")
+)
+GDCdownload(query)
+data &lt;- GDCprepare(query)
+            </pre>
+          </div>
+          <div class="ok-box">
+            <div class="ok-title">✅ پارامترها (مشابه مقاله)</div>
+            log2FC ≥ |۱| و Adjusted p-value < 0.05 برای انتخاب DEGs معنادار
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si1">📊</div>
+          <div class="step-name">۱.۲ – نرمال‌سازی و آنالیز بیان دیفرانسیل با edgeR</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            مقاله از روش <strong>TMM (Trimmed-mean M-values)</strong> برای نرمال‌سازی استفاده کرده که استاندارد edgeR است. این مرحله برای حذف بایاس موجود در داده‌های count ضروری است.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">edgeR (R Package)</div>
+              <div class="tool-type">🔬 پکیج R</div>
+              <div class="tool-url">https://bioconductor.org/packages/edgeR</div>
+              <div class="tool-note">نرمال‌سازی TMM + آنالیز دیفرانسیل بیان</div>
+            </div>
+          </div>
+          <div class="note-box">
+            <div class="note-title">💡 کد R برای آنالیز DEG</div>
+            <pre style="direction:ltr;text-align:left;font-size:0.78rem;color:#94a3b8;overflow-x:auto;line-height:1.8">
+library(edgeR)
+# فیلتر کم‌بیان
+keep &lt;- filterByExpr(counts_matrix, group = group)
+dge &lt;- DGEList(counts = counts_matrix[keep,], group = group)
+# نرمال‌سازی TMM
+dge &lt;- calcNormFactors(dge, method = "TMM")
+# طراحی و آنالیز
+design &lt;- model.matrix(~group)
+dge &lt;- estimateDisp(dge, design)
+fit &lt;- glmQLFit(dge, design)
+results &lt;- glmQLFTest(fit)
+# فیلتر DEGs معنادار
+DEGs &lt;- topTags(results, n = Inf)$table
+DEGs_sig &lt;- DEGs[abs(DEGs$logFC) >= 1 & DEGs$FDR < 0.05, ]
+            </pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ PHASE 2 ═══ -->
+  <div class="phase p2" id="p2">
+    <div class="phase-header">
+      <div class="phase-num">۲</div>
+      <div>
+        <div class="phase-title">شناسایی ژن هدف در مسیر سیگنالینگ مرتبط با CRC</div>
+        <div class="phase-tag">مقایسه DEGs با مسیر PI3K-Akt + PPI Network + Survival Analysis</div>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si2">🔗</div>
+          <div class="step-name">۲.۱ – دریافت ژن‌های مسیر PI3K-Akt از KEGG</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            مقاله مسیر PI3K-Akt را برای GBM هدف گرفته. در مقاله CRC شما، همین مسیر کاملاً منطقی است زیرا در سرطان کولورکتال نیز PI3K-Akt یکی از مسیرهای اصلی است. می‌توانید همین مسیر را انتخاب کنید یا مسیرهای مرتبط‌تر مثل <strong>Wnt signaling</strong> یا <strong>MAPK signaling</strong> را نیز بررسی کنید.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">KEGG Pathway</div>
+              <div class="tool-type">🌐 پایگاه داده</div>
+              <div class="tool-url">https://www.genome.jp/kegg/</div>
+              <div class="tool-note">جستجو: hsa04151 (PI3K-Akt) – لیست ژن‌ها را دانلود کنید</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">Venny 2.1</div>
+              <div class="tool-type">🌐 آنلاین – Venn Diagram</div>
+              <div class="tool-url">https://bioinfogp.cnb.csic.es/tools/venny/</div>
+              <div class="tool-note">برای یافتن ژن‌های مشترک DEGs و مسیر سیگنالینگ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si2">🕸️</div>
+          <div class="step-name">۲.۲ – ساخت شبکه PPI و یافتن Hub Genes با Cytoscape + CytoHubba</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            ژن‌های مشترک را وارد STRING می‌کنید، خروجی آن را در Cytoscape می‌آورید و با پلاگین CytoHubba الگوریتم <strong>MCC (Maximum Clique Centrality)</strong> را اجرا می‌کنید تا ۱۰ hub gene برتر شناسایی شوند.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">STRING Database</div>
+              <div class="tool-type">🌐 پایگاه داده PPI</div>
+              <div class="tool-url">https://string-db.org</div>
+              <div class="tool-note">بارگذاری ژن‌های مشترک → confidence score ≥ 0.4 → دانلود TSV</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">Cytoscape 3.10.0</div>
+              <div class="tool-type">💻 نرم‌افزار دسکتاپ</div>
+              <div class="tool-url">https://cytoscape.org</div>
+              <div class="tool-note">نرم‌افزار رایگان برای ویژوالیزیشن و آنالیز شبکه</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">CytoHubba Plugin</div>
+              <div class="tool-type">🔌 پلاگین Cytoscape</div>
+              <div class="tool-url">از درون Cytoscape نصب می‌شود</div>
+              <div class="tool-note">الگوریتم MCC → انتخاب ۱۰ hub gene برتر</div>
+            </div>
+          </div>
+          <div class="note-box">
+            <div class="note-title">⚙️ مرحله به مرحله</div>
+            ۱) لیست ژن‌های مشترک را به STRING بدهید → گونه: Homo sapiens<br>
+            ۲) شبکه را با فرمت TSV دانلود کنید<br>
+            ۳) در Cytoscape وارد کنید: File → Import → Network from File<br>
+            ۴) CytoHubba را باز کنید → Method: MCC → Top 10 انتخاب کنید<br>
+            ۵) ژن‌های قرمز (بیشترین MCC score) = Hub genes برتر
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si2">📈</div>
+          <div class="step-name">۲.۳ – آنالیز بقای Hub Genes با UALCAN</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            هر ۱۰ hub gene را یکی‌یکی در UALCAN بررسی کنید. ژنی که <strong>P-value < 0.05</strong> داشته باشد و با بقای بیماران CRC رابطه معنادار نشان دهد، به عنوان ژن هدف انتخاب می‌شود. این مهم‌ترین معیار انتخاب ژن هدف است.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">UALCAN Database</div>
+              <div class="tool-type">🌐 پایگاه داده سرطان</div>
+              <div class="tool-url">https://ualcan.path.uab.edu/index.html</div>
+              <div class="tool-note">انتخاب کنید: Cancer type → COAD. وارد کنید هر ژن → Survival Analysis</div>
+            </div>
+          </div>
+          <div class="ok-box">
+            <div class="ok-title">✅ معیار انتخاب ژن هدف</div>
+            P-value < 0.05 در Kaplan-Meier survival curve = ژن با اهمیت بالینی برای CRC
+          </div>
+          <div class="warn-box">
+            <div class="warn-title">⚠️ نکته مهم</div>
+            اگر چند ژن P < 0.05 داشتند، ژنی را انتخاب کنید که: (۱) overexpressed در تومور باشد، (۲) در سطح سلول بیان شود (نه داخل سلول)، (۳) قبلاً در CRC مطالعه شده باشد.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ PHASE 3 ═══ -->
+  <div class="phase p3" id="p3">
+    <div class="phase-header">
+      <div class="phase-num">۳</div>
+      <div>
+        <div class="phase-title">بازیابی توالی پروتئین و آماده‌سازی برای پیش‌بینی اپیتوپ</div>
+        <div class="phase-tag">Signal Peptide + Transmembrane Helix + Topology Analysis</div>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si3">🧬</div>
+          <div class="step-name">۳.۱ – دریافت توالی پروتئین هدف از UniProt</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            توالی پروتئین ژن هدف را از UniProt به فرمت FASTA دانلود کنید. در مقاله اصلی، ITGA5 با accession number P08648 استفاده شده. برای CRC باید ژن هدف خود را جستجو کنید.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">UniProt</div>
+              <div class="tool-type">🌐 پایگاه داده پروتئین</div>
+              <div class="tool-url">https://www.uniprot.org</div>
+              <div class="tool-note">جستجوی نام ژن + Homo sapiens → انتخاب Swiss-Prot (reviewed) → دانلود FASTA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si3">🔬</div>
+          <div class="step-name">۳.۲ – شناسایی Signal Peptide، Transmembrane Helices و Topology</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            برای طراحی اپیتوپ واکسن، باید بدانید کدام بخش‌های پروتئین خارج سلولی هستند (accessible). بخش‌های داخل سلول یا درون غشاء برای واکسن مناسب نیستند. سه ابزار زیر را دقیقاً همانند مقاله استفاده کنید:
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">SignalP 5.0 / 6.0</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://services.healthtech.dtu.dk/service.php?SignalP-5.0</div>
+              <div class="tool-note">شناسایی signal peptide cleavage site. در مقاله residues 1-41 حذف شدند.</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">TMHMM Server v2.0</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://services.healthtech.dtu.dk/service.php?TMHMM-2.0</div>
+              <div class="tool-note">شناسایی transmembrane helices. فقط پروتئین‌هایی با حداکثر ۲ هلیکس بردارید.</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">CCTOP v2.0</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://cctop.enzim.ttk.mta.hu</div>
+              <div class="tool-note">تخمین توپولوژی پروتئین (داخل/خارج غشاء)</div>
+            </div>
+          </div>
+          <div class="warn-box">
+            <div class="warn-title">⚠️ قانون مهم از مقاله</div>
+            پروتئین‌هایی با بیش از ۲ transmembrane helix در بیان E. coli با مشکل مواجه می‌شوند. این ناحیه را از توالی حذف کنید (در مقاله residues 999-1021 حذف شد). برای واکسن فقط بخش‌های خارج سلولی (extracellular) استفاده کنید.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ PHASE 4 ═══ -->
+  <div class="phase p4" id="p4">
+    <div class="phase-header">
+      <div class="phase-num">۴</div>
+      <div>
+        <div class="phase-title">پیش‌بینی اپیتوپ‌های B-cell، CTL (CD8+) و HTL (CD4+)</div>
+        <div class="phase-tag">جامع‌ترین مرحله – استفاده از چندین سرور برای اطمینان بیشتر</div>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si4">🧪</div>
+          <div class="step-name">۴.۱ – پیش‌بینی اپیتوپ‌های B-cell (خطی)</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            مقاله از <strong>سه سرور مختلف</strong> استفاده کرده و فقط اپیتوپ‌هایی را پذیرفته که <strong>حداقل در ۲ سرور</strong> تأیید شده باشند. این روش دقت پیش‌بینی را بالا می‌برد.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">ABCpred</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://webs.iiitd.edu.in/raghava/abcpred/ABC_submission.html</div>
+              <div class="tool-note">شبکه عصبی بازگشتی. طول پیش‌فرض: ۱۶ آمینواسید. دقت: ۶۵.۹۳٪</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">BCPREDS</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://ailab-projects1.ist.psu.edu:8080/bcpred/</div>
+              <div class="tool-note">سه روش: AAP، BCPred، FBCPred. از هر سه استفاده کنید.</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">BepiPred-2.0</div>
+              <div class="tool-type">🌐 سرور آنلاین – IEDB</div>
+              <div class="tool-url">https://tools.iedb.org/bcell/</div>
+              <div class="tool-note">Random Forest algorithm. آستانه: ≥ 0.5. قابل‌اعتمادترین سرور B-cell.</div>
+            </div>
+          </div>
+          <div class="note-box">
+            <div class="note-title">📋 پروتکل انتخاب B-cell epitope</div>
+            ۱) توالی FASTA پروتئین را در هر سه سرور وارد کنید<br>
+            ۲) لیست اپیتوپ‌های هر سرور را در اکسل وارد کنید<br>
+            ۳) فقط اپیتوپ‌هایی که در حداقل ۲ سرور ظاهر شده‌اند را نگه دارید<br>
+            ۴) این اپیتوپ‌ها را برای آنتی‌ژنیسیتی، آلرژی‌زایی و سمیت بررسی کنید
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si4">🔴</div>
+          <div class="step-name">۴.۲ – پیش‌بینی اپیتوپ‌های CTL (MHC-I / CD8+ T cell)</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            CTL epitopes با اتصال به MHC-I توسط لنفوسیت‌های T سیتوتوکسیک (CD8+) شناسایی می‌شوند و مستقیماً سلول‌های تومور را می‌کشند. مقاله از <strong>NetMHCpan EL 4.1</strong> استفاده کرده.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">NetMHCpan EL 4.1</div>
+              <div class="tool-type">🌐 سرور IEDB</div>
+              <div class="tool-url">https://tools.iedb.org/mhci/</div>
+              <div class="tool-note">روش پیشنهادی IEDB. انتخاب: MHC-I، HLA reference set، طول پپتید: ۹ و ۱۰ آمینواسید</div>
+            </div>
+          </div>
+          <div class="params-table">
+            <table class="params-table">
+              <tr><th>پارامتر</th><th>مقدار استفاده‌شده در مقاله</th></tr>
+              <tr><td>Prediction Method</td><td>NetMHCpan EL 4.1 (IEDB recommended)</td></tr>
+              <tr><td>Allele set</td><td>HLA allele reference set (same as IEDB)</td></tr>
+              <tr><td>Peptide length</td><td>9.0 و 10.0 آمینواسید</td></tr>
+              <tr><td>آستانه انتخاب</td><td>Adjusted percentile rank < 1%</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si4">🟣</div>
+          <div class="step-name">۴.۳ – پیش‌بینی اپیتوپ‌های HTL (MHC-II / CD4+ T cell)</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            HTL epitopes با اتصال به MHC-II توسط T helper cells شناسایی شده و پاسخ ایمنی یکپارچه را تقویت می‌کنند. مقاله از <strong>MHC-II binding tool در IEDB</strong> استفاده کرده.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">NetMHCIIpan (IEDB)</div>
+              <div class="tool-type">🌐 سرور IEDB</div>
+              <div class="tool-url">https://tools.iedb.org/mhcii/</div>
+              <div class="tool-note">کامل HLA reference set + طول پیش‌فرض. آستانه: rank < 1</div>
+            </div>
+          </div>
+          <div class="params-table">
+            <table class="params-table">
+              <tr><th>پارامتر</th><th>مقدار</th></tr>
+              <tr><td>Allele set</td><td>Complete HLA reference set</td></tr>
+              <tr><td>Epitope length</td><td>Default (15-mer)</td></tr>
+              <tr><td>آستانه انتخاب</td><td>Percentile rank < 1%</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si4">🔍</div>
+          <div class="step-name">۴.۴ – پیش‌بینی ویژه برای HTL: IFN-γ، IL-4 و IL-10</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            اپیتوپ‌های HTL علاوه بر اتصال به MHC-II، باید توانایی تحریک تولید سایتوکین‌های مهم را داشته باشند. مقاله سه سایتوکین IFN-γ، IL-4 و IL-10 را بررسی کرده.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">IFN Epitope Server</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://webs.iiitd.edu.in/raghava/ifnepitope/</div>
+              <div class="tool-note">پیش‌بینی توانایی تولید IFN-γ. باید Positive (IFN inducer) باشد.</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">IL4pred Server</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://webs.iiitd.edu.in/raghava/il4pred/</div>
+              <div class="tool-note">پیش‌بینی تولید IL-4. خروجی: IL-4 inducer یا non-inducer</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">IL10pred Server</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://webs.iiitd.edu.in/raghava/il10pred/</div>
+              <div class="tool-note">پیش‌بینی تولید IL-10. خروجی: IL-10 inducer یا non-inducer</div>
+            </div>
+          </div>
+          <div class="note-box">
+            <div class="note-title">📋 نحوه گزارش (مشابه Table 4 مقاله)</div>
+            برای هر HTL epitope، نتیجه سه سایتوکین را با ✔ یا ✗ در جدول ثبت کنید. در مقاله اپیتوپ‌هایی که IFN-γ مثبت داشتند اولویت بالاتری داشتند.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ PHASE 5 ═══ -->
+  <div class="phase p5" id="p5">
+    <div class="phase-header">
+      <div class="phase-num">۵</div>
+      <div>
+        <div class="phase-title">غربالگری اپیتوپ‌ها: آنتی‌ژنیسیتی، آلرژی‌زایی و سمیت</div>
+        <div class="phase-tag">فقط اپیتوپ‌های امن و مؤثر وارد واکسن می‌شوند</div>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si5">🎯</div>
+          <div class="step-name">۵.۱ – آنتی‌ژنیسیتی با VaxiJen 2.0</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            VaxiJen یک روش alignment-independent است که می‌تواند قابلیت آنتی‌ژنیک یک پپتید را پیش‌بینی کند. آستانه توصیه‌شده برای تومور: <strong>≥ 0.5</strong>. دقت: ۷۰-۸۹٪
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">VaxiJen 2.0</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://www.ddg-pharmfac.net/vaxijen/VaxiJen/VaxiJen.html</div>
+              <div class="tool-note">Target: Tumor. آستانه: ≥ 0.5. اپیتوپ‌های با score پایین‌تر را حذف کنید.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si5">🌡️</div>
+          <div class="step-name">۵.۲ – آلرژی‌زایی با AllerTOP v2.0 و ۵.۳ – سمیت با ToxinPred</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            اپیتوپ‌های واکسن نباید آلرژی‌زا یا سمی باشند. این دو ابزار برای غربالگری ایمنی استفاده می‌شوند.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">AllerTOP v2.0</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://www.ddg-pharmfac.net/AllerTOP/</div>
+              <div class="tool-note">الگوریتم kNN + ACC. فقط "Probable Non-Allergen" را نگه دارید.</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">ToxinPred</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://webs.iiitd.edu.in/raghava/toxinpred/</div>
+              <div class="tool-note">روش SVM. فقط "Non-Toxic" را نگه دارید.</div>
+            </div>
+          </div>
+          <div class="ok-box">
+            <div class="ok-title">✅ معیار نهایی انتخاب اپیتوپ</div>
+            اپیتوپ باید همزمان: آنتی‌ژنیک (≥0.5) + Non-allergen + Non-toxic باشد
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si5">🌍</div>
+          <div class="step-name">۵.۴ – پوشش جمعیتی با IEDB Population Coverage</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            پوشش جمعیتی نشان می‌دهد که واکسن چند درصد از جمعیت جهانی را می‌تواند پوشش دهد. مقاله ۹۷.۰۸٪ پوشش جهانی گزارش کرده. برای CRC باید مناطق با شیوع بالای CRC (اروپا، آمریکای شمالی، استرالیا، آسیای شرقی) را بررسی کنید.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">IEDB Population Coverage</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://tools.iedb.org/population/</div>
+              <div class="tool-note">ورود: CTL + HTL allele list. انتخاب مناطق جغرافیایی مرتبط با CRC</div>
+            </div>
+          </div>
+          <div class="note-box">
+            <div class="note-title">📊 مناطق جغرافیایی مهم برای CRC</div>
+            برخلاف GBM که اروپا و آمریکا بالاترین شیوع را دارند، CRC در <strong>آسیای شرقی</strong> (کره، ژاپن، چین) نیز بسیار شایع است. پس حتماً این منطقه را هم بررسی کنید.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ PHASE 6 ═══ -->
+  <div class="phase p6" id="p6">
+    <div class="phase-header">
+      <div class="phase-num">۶</div>
+      <div>
+        <div class="phase-title">ساخت کانستراکت واکسن چند اپیتوپی</div>
+        <div class="phase-tag">اتصال اپیتوپ‌ها با لینکرها + ادجوانت + PADRE + His-tag</div>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si6">🔩</div>
+          <div class="step-name">۶.۱ – طراحی ساختار نهایی واکسن با لینکرها و ادجوانت</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            ساختار کانستراکت واکسن دقیقاً باید مانند مقاله طراحی شود. جدول زیر نقش و توجیه هر لینکر را نشان می‌دهد:
+          </div>
+          <div class="params-table">
+            <table class="params-table">
+              <tr><th>جزء</th><th>توالی</th><th>موقعیت</th><th>نقش</th></tr>
+              <tr><td>Valine (V)</td><td>V</td><td>N-terminus</td><td>افزایش نیمه‌عمر از ۳۰ به ۱۰۰ ساعت در ممالی</td></tr>
+              <tr><td>ادجوانت GM-CSF</td><td>UniProt P04141</td><td>ابتدای ساختار</td><td>تقویت ایمنی‌زایی، کاهش سمیت</td></tr>
+              <tr><td>EAAAK Linker</td><td>EAAAK</td><td>بین ادجوانت و PADRE</td><td>جداکننده rigid α-helix، حفظ ساختار دامین‌ها</td></tr>
+              <tr><td>PADRE Sequence</td><td>AKFVAAWTLKAAA</td><td>بین ادجوانت و CTL</td><td>تقویت پاسخ CD4+ T-cell، غلبه بر تنوع HLA-DR</td></tr>
+              <tr><td>PMGLP Linker</td><td>PMGLP</td><td>قبل و بعد از PADRE</td><td>Cathepsin S cleavable، قدرت ۱۰۰برابر epitope جهانی</td></tr>
+              <tr><td>AAY Linker</td><td>AAY</td><td>بین CTL epitopes</td><td>محل برش پروتئازوم، جداسازی اپیتوپ‌های CTL</td></tr>
+              <tr><td>GPGPG Linker</td><td>GPGPG</td><td>بین HTL epitopes</td><td>تحریک پاسخ T helper، جلوگیری از ایجاد epitope مفصلی</td></tr>
+              <tr><td>KK Linker</td><td>KK</td><td>بین B-cell epitopes</td><td>افزایش ایمنی‌زایی B-cell</td></tr>
+              <tr><td>6×His Tag</td><td>HHHHHH</td><td>C-terminus</td><td>خالص‌سازی پروتئین در آزمایشگاه</td></tr>
+            </table>
+          </div>
+          <div class="ok-box">
+            <div class="ok-title">✅ ترتیب کلی کانستراکت</div>
+            V – [Adjuvant/GM-CSF] – EAAAK – [PADRE] – PMGLP – [CTL1] – AAY – [CTL2] – AAY – [CTL3] – PMGLP – [HTL1] – GPGPG – [HTL2] – GPGPG – [HTL3] – KK – [B1] – KK – [B2] – KK – [B3] – PMGLP – [PADRE] – HHHHHH
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si6">⚗️</div>
+          <div class="step-name">۶.۲ – آنالیز فیزیکوشیمیایی با ProtParam (ExPASy)</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            پس از طراحی کانستراکت، توالی آمینواسیدی را در ProtParam وارد کنید تا خواص فیزیکوشیمیایی محاسبه شود. معیارهای ایده‌آل:
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">ProtParam / ExPASy</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://web.expasy.org/protparam/</div>
+              <div class="tool-note">محاسبه MW، pI، Instability Index، GRAVY، نیمه‌عمر</div>
+            </div>
+          </div>
+          <div class="params-table">
+            <table class="params-table">
+              <tr><th>پارامتر</th><th>مقدار مقاله اصلی</th><th>معیار ایده‌آل</th></tr>
+              <tr><td>Molecular Weight</td><td>37.221 kDa</td><td>< 110 kDa (خالص‌سازی آسان‌تر)</td></tr>
+              <tr><td>Instability Index</td><td>39.72</td><td>< 40 = پایدار</td></tr>
+              <tr><td>GRAVY score</td><td>−0.302</td><td>منفی = هیدروفیلیک</td></tr>
+              <tr><td>Half-life (mammalian)</td><td>100 ساعت</td><td>بالاتر بهتر است</td></tr>
+              <tr><td>Aliphatic Index</td><td>72.52</td><td>بالاتر = پایداری حرارتی بیشتر</td></tr>
+              <tr><td>Theoretical pI</td><td>6.41</td><td>هرمقداری قابل قبول است</td></tr>
+            </table>
+          </div>
+          <div class="warn-box">
+            <div class="warn-title">⚠️ بررسی NCBI BLAST</div>
+            توالی واکسن را با BLAST در مقابل پروتئوم انسانی بررسی کنید تا از مشابهت با پروتئین‌های خودی و احتمال واکنش خودایمنی جلوگیری شود.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ PHASE 7 ═══ -->
+  <div class="phase p7" id="p7">
+    <div class="phase-header">
+      <div class="phase-num">۷</div>
+      <div>
+        <div class="phase-title">پیش‌بینی و اعتبارسنجی ساختار ثانویه و سه‌بعدی واکسن</div>
+        <div class="phase-tag">Homology Modeling + Refinement + Validation</div>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si7">🧊</div>
+          <div class="step-name">۷.۱ – ساختار ثانویه با PSIPRED و مدل‌سازی ۳D با SWISS-MODEL</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            مقاله ابتدا ساختار ثانویه را با PSIPRED پیش‌بینی کرده (۳۳.۷۲٪ α-helix، ۲۰.۲۳٪ β-sheet، ۴۶.۰۴٪ coil) سپس مدل ۳D با SWISS-MODEL ساخته شده.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">PSIPRED 4.0</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">http://bioinf.cs.ucl.ac.uk/psipred/</div>
+              <div class="tool-note">پیش‌بینی ساختار ثانویه با دو شبکه عصبی feed-forward</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">SWISS-MODEL</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://swissmodel.expasy.org</div>
+              <div class="tool-note">Homology modeling. بهترین template را انتخاب کنید (بالاترین GMQE score)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si7">⚡</div>
+          <div class="step-name">۷.۲ – پالایش مدل ۳D با GalaxyRefine + Energy Minimization با GROMACS</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            مدل ۳D خام معمولاً نیاز به پالایش دارد. مقاله از GalaxyRefine و سپس MD simulation با GROMACS برای energy minimization استفاده کرده.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">GalaxyRefine</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://galaxy.seoklab.org/cgi-bin/submit.cgi?type=REFINE</div>
+              <div class="tool-note">پالایش side-chain و backbone. بهترین مدل refined را دانلود کنید.</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">GROMACS 5.0.7</div>
+              <div class="tool-type">💻 نرم‌افزار لوکال</div>
+              <div class="tool-url">https://www.gromacs.org</div>
+              <div class="tool-note">Force field: GROMOS 96. Cubic box. T: 310K. مدت: 100 ns</div>
+            </div>
+          </div>
+          <div class="note-box">
+            <div class="note-title">⚙️ پارامترهای MD Simulation (دقیقاً مانند مقاله)</div>
+            • Force field: GROMOS 96<br>
+            • Box shape: Cubic<br>
+            • Ion neutralization: بله (اضافه کردن یون‌های مناسب)<br>
+            • دما: 310 K (دمای بدن انسان)<br>
+            • مدت شبیه‌سازی: 100 ns<br>
+            • خروجی مهم: RMSD graph (باید بعد از ۲۰ ns به ≤ 0.3 Å برسد و پایدار بماند)
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si7">✅</div>
+          <div class="step-name">۷.۳ – اعتبارسنجی ساختار ۳D با PROCHECK، ERRAT و ProSA</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            پس از پالایش، کیفیت مدل باید با سه ابزار اعتبارسنجی بررسی شود (دقیقاً همانند مقاله).
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">PROCHECK</div>
+              <div class="tool-type">🌐 Ramachandran Plot</div>
+              <div class="tool-url">https://saves.mbi.ucla.edu</div>
+              <div class="tool-note">مقاله: ۹۶.۹٪ آمینواسیدها در ناحیه مطلوب. هدف: > 90%</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">ERRAT</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://saves.mbi.ucla.edu</div>
+              <div class="tool-note">Overall quality factor. هدف: > 80% (بهتر از 95%)</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">ProSA Web</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://prosa.services.came.sbg.ac.at/prosa.php</div>
+              <div class="tool-note">Z-score باید در محدوده پروتئین‌های تجربی (X-ray/NMR) قرار بگیرد</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">Verify3D</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://saves.mbi.ucla.edu</div>
+              <div class="tool-note">هدف: ≥ 80% از آمینواسیدها در محدوده قابل قبول</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si7">🔮</div>
+          <div class="step-name">۷.۴ – پیش‌بینی اپیتوپ‌های B-cell ناپیوسته (Conformational) با ElliPro</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            علاوه بر اپیتوپ‌های خطی، اپیتوپ‌های conformational (ناپیوسته) که در ساختار ۳D ایجاد می‌شوند نیز مهم هستند. مقاله ۳ اپیتوپ با PI score 0.59-0.78 یافت.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">ElliPro Server</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://tools.iedb.org/ellipro/</div>
+              <div class="tool-note">ورودی: فایل PDB. خروجی: Protrusion Index (PI) score. بالاتر = بهتر</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ PHASE 8 ═══ -->
+  <div class="phase p8" id="p8">
+    <div class="phase-header">
+      <div class="phase-num">۸</div>
+      <div>
+        <div class="phase-title">داکینگ مولکولی، شبیه‌سازی ایمنی و کلونینگ in silico</div>
+        <div class="phase-tag">ClusPro + C-ImmSim + JCat + SnapGene</div>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si1">🔗</div>
+          <div class="step-name">۸.۱ – داکینگ مولکولی واکسن با Toll-like Receptors با ClusPro 2.0</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            TLRها نقش کلیدی در ایمنی فطری دارند و با GM-CSF (ادجوانت) تعامل دارند. مقاله TLR-1، TLR-2، TLR-4 و TLR-9 را بررسی کرده. پایین‌ترین انرژی = پایدارترین مجموعه.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">ClusPro 2.0</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://cluspro.bu.edu</div>
+              <div class="tool-note">Protein-protein docking خودکار. واکسن = ligand، TLR = receptor</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">PDB Database</div>
+              <div class="tool-type">🌐 پایگاه داده ساختار</div>
+              <div class="tool-url">https://www.rcsb.org</div>
+              <div class="tool-note">دانلود ساختار TLR-1، TLR-2، TLR-4، TLR-9 انسانی</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">PyMOL</div>
+              <div class="tool-type">💻 نرم‌افزار ویژوالیزیشن</div>
+              <div class="tool-url">https://pymol.org</div>
+              <div class="tool-note">ویژوالیزیشن مجموعه‌های دوک‌شده. نمایش پیوندها و تعاملات</div>
+            </div>
+          </div>
+          <div class="params-table">
+            <table class="params-table">
+              <tr><th>TLR</th><th>خوشه انتخابی مقاله</th><th>تعداد اعضا</th><th>انرژی (کیلوکالری/مول)</th></tr>
+              <tr><td>TLR-2</td><td>Cluster 0</td><td>77</td><td>−1360.6</td></tr>
+              <tr><td>TLR-4</td><td>Cluster 1</td><td>26</td><td>−997.8</td></tr>
+              <tr><td>TLR-9</td><td>Cluster 2</td><td>21</td><td>−1165.3</td></tr>
+              <tr><td>TLR-1</td><td>Cluster 2</td><td>31</td><td>−909.7</td></tr>
+            </table>
+          </div>
+          <div class="note-box">
+            <div class="note-title">⚙️ نحوه انتخاب بهترین خوشه</div>
+            در ClusPro، خوشه‌ها بر اساس تعداد اعضا و انرژی رتبه‌بندی می‌شوند. خوشه با <strong>کمترین انرژی</strong> و <strong>بیشترین اعضا</strong> بهترین است. اگر تعارض بود، انرژی اولویت دارد.
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si2">🧫</div>
+          <div class="step-name">۸.۲ – شبیه‌سازی پاسخ ایمنی با C-ImmSim</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            C-ImmSim یک شبیه‌ساز سیستم ایمنی است که با machine learning و PSSM کار می‌کند. مقاله سه دوز واکسن با فاصله ۸۴ گام زمانی تزریق کرده.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">C-ImmSim v10.1</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">https://kraken.iac.rm.cnr.it/C-IMMSIM/</div>
+              <div class="tool-note">شبیه‌سازی کامل پاسخ ایمنی ذاتی و اکتسابی</div>
+            </div>
+          </div>
+          <div class="params-table">
+            <table class="params-table">
+              <tr><th>پارامتر</th><th>مقدار دقیق مقاله</th></tr>
+              <tr><td>تعداد دوزها</td><td>۳ دوز</td></tr>
+              <tr><td>Time steps تزریق</td><td>Step 1، Step 84، Step 168</td></tr>
+              <tr><td>Simulation Steps</td><td>1050</td></tr>
+              <tr><td>LPS</td><td>بدون LPS (1000 vaccines without LPS)</td></tr>
+              <tr><td>سایر پارامترها</td><td>پیش‌فرض</td></tr>
+            </table>
+          </div>
+          <div class="ok-box">
+            <div class="ok-title">✅ نتایج مورد انتظار از C-ImmSim</div>
+            • افزایش IgM+IgG در پاسخ ثانویه و ثالثیه<br>
+            • کاهش سطح آنتی‌ژن بعد از تزریق (نشانه پاسخ کمپلمان)<br>
+            • افزایش B-cell memory و isotype switching<br>
+            • افزایش TH و TC memory cells<br>
+            • بالا رفتن IFN-γ و IL-2
+          </div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-icon si3">🧬</div>
+          <div class="step-name">۸.۳ – کدون‌اپتیمایزیشن با JCat و کلونینگ in silico با SnapGene</div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">
+            برای بیان واکسن در E. coli، توالی DNA باید کدون‌اپتیمایز شود. مقاله CAI=0.95 و GC=55.07٪ به‌دست آورده.
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-name">JCat (Java Codon Adaptation Tool)</div>
+              <div class="tool-type">🌐 سرور آنلاین</div>
+              <div class="tool-url">http://www.jcat.de</div>
+              <div class="tool-note">میزبان: E. coli K12. هدف: CAI نزدیک 1.0 و GC بین 30-70%</div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-name">SnapGene</div>
+              <div class="tool-type">💻 نرم‌افزار کلونینگ</div>
+              <div class="tool-url">https://www.snapgene.com</div>
+              <div class="tool-note">کلونینگ in silico در pET-28(+) بین BamHI و PflFI. طول clone: ~3627 bp</div>
+            </div>
+          </div>
+          <div class="params-table">
+            <table class="params-table">
+              <tr><th>پارامتر</th><th>مقدار ایده‌آل</th><th>نتیجه مقاله</th></tr>
+              <tr><td>Codon Adaptation Index (CAI)</td><td>نزدیک به 1.0</td><td>0.95</td></tr>
+              <tr><td>GC Content</td><td>30% – 70%</td><td>55.07%</td></tr>
+              <tr><td>وکتور بیانی</td><td>pET-28(+)</td><td>pET-28(+)</td></tr>
+              <tr><td>اندونوکلئازهای برش</td><td>BamHI + PflFI</td><td>BamHI + PflFI</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FINAL CHECKLIST -->
+  <div style="background: linear-gradient(135deg, rgba(16,185,129,0.06) 0%, rgba(0,212,255,0.06) 100%); border: 1px solid rgba(16,185,129,0.3); border-radius: 24px; padding: 2.5rem; margin-top: 2rem;">
+    <div class="section-label">📋 چک‌لیست نهایی</div>
+    <div class="section-title" style="font-size: 1.4rem;">تمام مراحل را قبل از نوشتن مقاله تیک بزنید</div>
+    <div id="checklist" style="margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0.7rem;">
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div style="color: var(--accent1); font-weight: 700; margin-bottom: 0.5rem;">روودمپ طراحی واکسن پپتیدی علیه سرطان کولورکتال</div>
+  بر اساس: Mohammadi et al., International Immunopharmacology 142 (2024) 113219
+  <div style="color: var(--accent1); font-weight: 700; margin-bottom: 0.5rem;"><p>طراحی شده توسط علیرضا بالائی کهنموئی دانشجوی کارشناسی بیوتکنولوژی دانشگاه مراغه</p></div>
+</div>
+
+<script>
+// ─── STEP TOGGLE ───
+function toggleStep(el) {
+  el.classList.toggle('open');
+}
+
+// ─── NAV HIGHLIGHT ───
+const toc = document.getElementById('toc');
+const sections = document.querySelectorAll('[id^="p"]');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+  });
+  toc.querySelectorAll('a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+});
+
+// ─── CHECKLIST ───
+const items = [
+  "دانلود داده RNA-seq TCGA-COAD/READ",
+  "نرمال‌سازی TMM با edgeR در R",
+  "شناسایی DEGs (log2FC≥1، FDR<0.05)",
+  "دریافت ژن‌های PI3K-Akt از KEGG",
+  "یافتن ژن‌های مشترک با Venny 2.1",
+  "ساخت PPI Network در STRING",
+  "آنالیز با CytoHubba (MCC، Top10)",
+  "بررسی بقا در UALCAN (COAD)",
+  "انتخاب ژن هدف (P<0.05)",
+  "دانلود توالی FASTA از UniProt",
+  "آنالیز Signal Peptide با SignalP",
+  "آنالیز Transmembrane با TMHMM",
+  "آنالیز Topology با CCTOP",
+  "پیش‌بینی B-cell با ABCpred",
+  "پیش‌بینی B-cell با BCPREDS",
+  "پیش‌بینی B-cell با BepiPred-2.0",
+  "پیش‌بینی CTL با NetMHCpan EL 4.1",
+  "پیش‌بینی HTL با NetMHCIIpan (IEDB)",
+  "بررسی IFN-γ با IFN Epitope Server",
+  "بررسی IL-4 با IL4pred",
+  "بررسی IL-10 با IL10pred",
+  "آنتی‌ژنیسیتی با VaxiJen 2.0 (≥0.5)",
+  "آلرژی‌زایی با AllerTOP v2.0",
+  "سمیت با ToxinPred",
+  "پوشش جمعیتی با IEDB Population Coverage",
+  "طراحی کانستراکت با لینکرها",
+  "آنالیز فیزیکوشیمیایی با ProtParam",
+  "BLAST در مقابل پروتئوم انسانی",
+  "ساختار ثانویه با PSIPRED",
+  "مدل ۳D با SWISS-MODEL",
+  "پالایش با GalaxyRefine",
+  "MD Simulation 100ns با GROMACS",
+  "اعتبارسنجی با PROCHECK (Ramachandran)",
+  "اعتبارسنجی با ERRAT",
+  "اعتبارسنجی با ProSA Web",
+  "اپیتوپ Conformational با ElliPro",
+  "داکینگ با TLR-2 (ClusPro)",
+  "داکینگ با TLR-4 (ClusPro)",
+  "داکینگ با TLR-9 (ClusPro)",
+  "داکینگ با TLR-1 (ClusPro)",
+  "شبیه‌سازی ایمنی با C-ImmSim",
+  "کدون‌اپتیمایزیشن با JCat",
+  "کلونینگ in silico با SnapGene"
+];
+
+const cl = document.getElementById('checklist');
+items.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.style.cssText = 'display:flex;align-items:center;gap:0.7rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:0.65rem 0.9rem;cursor:pointer;transition:all 0.2s;';
+  div.innerHTML = `<span class="cb" style="width:20px;height:20px;border:2px solid var(--border);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.75rem;transition:all 0.2s;"></span><span style="font-size:0.82rem;color:var(--text-dim);">${item}</span>`;
+  div.addEventListener('click', function() {
+    const cb = this.querySelector('.cb');
+    const txt = this.querySelector('span:last-child');
+    if(cb.textContent === '✓') {
+      cb.textContent = '';
+      cb.style.background = 'transparent';
+      cb.style.borderColor = 'var(--border)';
+      cb.style.color = 'transparent';
+      txt.style.color = 'var(--text-dim)';
+      txt.style.textDecoration = 'none';
+    } else {
+      cb.textContent = '✓';
+      cb.style.background = 'var(--accent3)';
+      cb.style.borderColor = 'var(--accent3)';
+      cb.style.color = '#fff';
+      txt.style.color = 'var(--accent3)';
+      txt.style.textDecoration = 'line-through';
+    }
+  });
+  cl.appendChild(div);
+});
+</script>
+</body>
+</html>
